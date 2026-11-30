@@ -135,7 +135,7 @@ const std::vector<std::tuple<int, int>>& GetResolutionsFromIpV4(
 
       // Diablo II: Hellforged
       Ipv4HashResolutionTableEntry(
-          "1B3F4809C15C160594694B0E65A08F598B5110F6",
+          "1CE8FFADA44ED90EDADAF50604951422092E78A1",
           {
               kResolution640x480,
               kResolution800x600,
