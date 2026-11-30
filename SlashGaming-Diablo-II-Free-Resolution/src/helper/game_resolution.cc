@@ -707,11 +707,15 @@ const std::vector<std::tuple<int, int>>& GetResolutionsFromIpV4(
 }
 
 const std::vector<std::tuple<int, int>>& SelectLocalOrOnlineResolutions() {
+
   if (d2::d2client::GetGameType() == ::d2::ClientGameType::kBattleNetJoin) {
-    return GetResolutionsFromIpV4(d2::bnclient::GetGatewayIpV4Address());
-  } else {
-    return config::GetIngameResolutions();
+    const char* server_address = d2::bnclient::GetGatewayIpV4Address();
+    if (strncmp(server_address, "127.0.0.1", (3 * 4) + 3) != 0) {
+      return GetResolutionsFromIpV4(server_address);
+    }
   }
+
+  return config::GetIngameResolutions();
 }
 
 const std::set<std::tuple<int, int>>& GetStandardResolutions() {
