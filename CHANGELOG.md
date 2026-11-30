@@ -7,6 +7,10 @@
   - Remove requirement to install C/C++ runtime files, as they are
     included with every Windows since Windows 95 OSR 2.
 
+## SGD2FreeRes 3.0.4.0.0062 (November 30, 2026)
+- Add special case to use the config in case of common LAN IPs
+  (10.X.X.X, 192.168.X.X, 172.[16 to 31].X.X).
+
 ## SGD2FreeRes 3.0.4.0.0061 (November 29, 2026)
 - Update Diablo II: Hellforged's server IP.
 - Add special case to use config in case of 127.0.0.1.

@@ -706,11 +706,45 @@ const std::vector<std::tuple<int, int>>& GetResolutionsFromIpV4(
   return search_range.first->second;
 }
 
+bool IsPrivateNetworkIpv4(std::string_view ipv4_address)  {
+  static constexpr std::string_view kAllowedIpv4Prefixes[] = {
+    // 10.X.X.X
+    "10.",
+    // 192.168.X.X
+    "192.168.",
+    // 172.[16, 31].X.X
+    "172.16.",
+    "172.17.",
+    "172.18.",
+    "172.19.",
+    "172.20.",
+    "172.21.",
+    "172.22.",
+    "172.23.",
+    "172.24.",
+    "172.25.",
+    "172.26.",
+    "172.27.",
+    "172.28.",
+    "172.29.",
+    "172.30.",
+    "172.31.",
+  };
+
+  for (auto allowed_ipv4_prefix : kAllowedIpv4Prefixes) {
+    if (ipv4_address.starts_with(allowed_ipv4_prefix)) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
 const std::vector<std::tuple<int, int>>& SelectLocalOrOnlineResolutions() {
 
   if (d2::d2client::GetGameType() == ::d2::ClientGameType::kBattleNetJoin) {
     const char* server_address = d2::bnclient::GetGatewayIpV4Address();
-    if (strncmp(server_address, "127.0.0.1", (3 * 4) + 3) != 0) {
+    if (!IsPrivateNetworkIpv4(server_address)) {
       return GetResolutionsFromIpV4(server_address);
     }
   }
